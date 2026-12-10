@@ -1,0 +1,122 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "PagerDuty Incident Trigger Input",
+    "description": "Trigger, acknowledge, or resolve PagerDuty incidents via Events API v2 (https://events.pagerduty.com/v2/enqueue) with safe dryRun validation.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "routingKey": {
+            "title": "PagerDuty Integration Routing Key",
+            "type": "string",
+            "description": "32-character PagerDuty Events API v2 routing_key (integration key). Required only when dryRun is false; stored as a secret and never logged.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "eventAction": {
+            "title": "Event Action",
+            "type": "string",
+            "description": "PagerDuty Events API v2 action: trigger, acknowledge, or resolve.",
+            "editor": "select",
+            "enum": [
+                "trigger",
+                "acknowledge",
+                "resolve"
+            ],
+            "default": "trigger",
+            "prefill": "trigger"
+        },
+        "dedupKey": {
+            "title": "Deduplication Key (Optional for trigger; required for ack/resolve)",
+            "type": "string",
+            "description": "Correlation key (max 255 chars) to deduplicate triggers or target an incident for acknowledge/resolve.",
+            "editor": "textfield",
+            "default": "apify-sample-checkout-latency-01",
+            "prefill": "apify-sample-checkout-latency-01"
+        },
+        "summary": {
+            "title": "Alert Summary",
+            "type": "string",
+            "description": "Brief text summary of the event (max 1024 chars; required for trigger).",
+            "editor": "textfield",
+            "default": "Checkout API p99 latency exceeded 2500ms in us-east-1",
+            "prefill": "Checkout API p99 latency exceeded 2500ms in us-east-1"
+        },
+        "source": {
+            "title": "Alert Source",
+            "type": "string",
+            "description": "Unique origin location of the event, such as hostname or service name (required for trigger).",
+            "editor": "textfield",
+            "default": "checkout-service.prod.internal",
+            "prefill": "checkout-service.prod.internal"
+        },
+        "severity": {
+            "title": "Alert Severity",
+            "type": "string",
+            "description": "Perceived severity of the symptom.",
+            "editor": "select",
+            "enum": [
+                "critical",
+                "error",
+                "warning",
+                "info"
+            ],
+            "default": "error",
+            "prefill": "error"
+        },
+        "component": {
+            "title": "Component (Optional)",
+            "type": "string",
+            "description": "Component of the source machine or service responsible for the event.",
+            "editor": "textfield",
+            "default": "payment-gateway",
+            "prefill": "payment-gateway"
+        },
+        "group": {
+            "title": "Group (Optional)",
+            "type": "string",
+            "description": "Logical grouping of components of a service.",
+            "editor": "textfield",
+            "default": "checkout-platform",
+            "prefill": "checkout-platform"
+        },
+        "eventClass": {
+            "title": "Event Class (Optional)",
+            "type": "string",
+            "description": "Class/type of the event (mapped to PagerDuty payload.class).",
+            "editor": "textfield",
+            "default": "latency_slo_breach",
+            "prefill": "latency_slo_breach"
+        },
+        "customDetails": {
+            "title": "Custom Details JSON (Optional)",
+            "type": "object",
+            "description": "Free-form JSON object with additional diagnostic details attached to payload.custom_details.",
+            "editor": "json",
+            "default": {
+                "p99Ms": 2840,
+                "thresholdMs": 2500,
+                "region": "us-east-1"
+            },
+            "prefill": {
+                "p99Ms": 2840,
+                "thresholdMs": 2500,
+                "region": "us-east-1"
+            }
+        },
+        "alerts": {
+            "title": "Batch Alerts Array (Optional)",
+            "type": "array",
+            "description": "Optional array of alert objects to dispatch in a batch (overrides top-level single-alert fields when provided).",
+            "editor": "json"
+        },
+        "dryRun": {
+            "title": "Dry Run Mode",
+            "type": "boolean",
+            "description": "When true (default), validates all alert payloads locally with zero external requests and zero Pay-Per-Event charges.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        }
+    },
+    "required": []
+}

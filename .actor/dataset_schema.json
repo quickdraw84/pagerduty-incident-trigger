@@ -1,0 +1,42 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "index": { "type": "integer" },
+            "eventAction": { "type": "string", "enum": ["trigger", "acknowledge", "resolve"] },
+            "dedupKey": { "type": ["string", "null"] },
+            "severity": { "type": ["string", "null"] },
+            "summary": { "type": ["string", "null"] },
+            "httpStatus": { "type": ["integer", "null"] },
+            "pagerdutyStatus": { "type": ["string", "null"] },
+            "pagerdutyMessage": { "type": ["string", "null"] },
+            "status": { "type": "string" },
+            "dryRun": { "type": "boolean" },
+            "error": { "type": ["string", "null"] }
+        },
+        "required": ["index", "eventAction", "status", "dryRun"]
+    },
+    "views": {
+        "overview": {
+            "title": "PagerDuty Incident Events",
+            "transformation": {
+                "fields": ["index", "eventAction", "dedupKey", "severity", "pagerdutyStatus", "status", "dryRun"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "index": { "label": "#", "format": "number" },
+                    "eventAction": { "label": "Action", "format": "text" },
+                    "dedupKey": { "label": "Dedup Key", "format": "text" },
+                    "severity": { "label": "Severity", "format": "text" },
+                    "pagerdutyStatus": { "label": "PD Status", "format": "text" },
+                    "status": { "label": "Run Status", "format": "text" },
+                    "dryRun": { "label": "Dry Run", "format": "boolean" }
+                }
+            }
+        }
+    }
+}

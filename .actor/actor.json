@@ -1,0 +1,36 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "pagerduty-incident-trigger",
+    "exampleRunInput": {
+        "body": "{\"eventAction\":\"trigger\",\"dedupKey\":\"apify-sample-checkout-latency-01\",\"summary\":\"Checkout API p99 latency exceeded 2500ms in us-east-1\",\"source\":\"checkout-service.prod.internal\",\"severity\":\"error\",\"component\":\"payment-gateway\",\"group\":\"checkout-platform\",\"eventClass\":\"latency_slo_breach\",\"customDetails\":{\"p99Ms\":2840,\"thresholdMs\":2500,\"region\":\"us-east-1\"},\"dryRun\":true}",
+        "contentType": "application/json"
+    },
+    "version": "0.1",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 300,
+        "memoryMbytes": 512
+    },
+    "meta": {
+        "templateId": "python-empty",
+        "generatedBy": "Antigravity with Gemini"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "title": "PagerDuty Incident Trigger - Events API v2",
+    "description": "Trigger, acknowledge, and resolve PagerDuty incidents via the Events API v2 (https://events.pagerduty.com/v2/enqueue) using async httpx and routing_key auth. Supports dedupKey correlation, customDetails, strict host pinning, and dryRun validation.",
+    "seoTitle": "PagerDuty Events v2 Alert Trigger & Resolver",
+    "seoDescription": "Trigger, acknowledge, and resolve PagerDuty incidents via Events API v2 using routing_key auth, strict host allowlisting, dedupKey, and dryRun.",
+    "categories": [
+        "INTEGRATIONS",
+        "AUTOMATION",
+        "DEVELOPER_TOOLS"
+    ]
+}
